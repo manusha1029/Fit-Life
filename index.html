@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLife – Fitness &amp; Wellness</title>
+  <meta name="description" content="FitLife – Fitness & Wellness: Discover guided exercises with videos, plan flexible weekly workouts, enjoy balanced Indian meals, track daily habits, and celebrate holistic progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.5-9.1C.8 8.6 2.6 4.5 6.5 4.5c2.1 0 3.8 1.2 4.5 2.6.7-1.4 2.4-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.4C19 16.65 12 21 12 21z"/>
+          </svg>
+        </span>
+        <span>
+          FitLife
+          <span class="brand-sub">Fitness &amp; Wellness</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="workouts">Workout Library</button>
+        <button type="button" class="nav-link" data-nav="planner">Weekly Planner</button>
+        <button type="button" class="nav-link" data-nav="food">Indian Food Planner</button>
+        <button type="button" class="nav-link" data-nav="habits">Habits &amp; Checklist</button>
+        <button type="button" class="nav-link" data-nav="progress">Progress</button>
+        <button type="button" class="nav-link" data-nav="motivation">Motivation</button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="headerAuthArea" class="flex-row" style="gap:6px;"></div>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Toggle theme">🌙</button>
+        <button type="button" class="icon-btn" id="openResetModalBtn" aria-label="Reset saved progress" title="Reset progress">↻</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" role="dialog" aria-label="Mobile navigation">
+    <nav class="mobile-nav-panel">
+      <button type="button" class="nav-link active" data-nav="home">🏡 Home</button>
+      <button type="button" class="nav-link" data-nav="workouts">💪 Workout Library</button>
+      <button type="button" class="nav-link" data-nav="planner">📅 Weekly Workout Planner</button>
+      <button type="button" class="nav-link" data-nav="food">🍛 Healthy Indian Food Planner</button>
+      <button type="button" class="nav-link" data-nav="habits">✅ Daily Habit &amp; Day Checklist</button>
+      <button type="button" class="nav-link" data-nav="progress">📊 Fitness Progress Dashboard</button>
+      <button type="button" class="nav-link" data-nav="motivation">🌸 Motivation &amp; Body Positivity</button>
+      <div id="mobileAuthPanelItem" style="padding-top:8px;border-top:1px solid var(--border-subtle);"></div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="main-content">
+    <div class="container">
+
+      <!-- 0. LOGIN / SIGN UP SECTION -->
+      <section id="section-login" class="app-section" aria-labelledby="loginPageTitle">
+        <div class="login-shell">
+          <div class="login-grid">
+            <div class="login-showcase">
+              <div>
+                <span class="hero-badge">🌸 FitLife – Personal Wellness Space</span>
+                <h1 id="loginPageTitle" class="hero-title" style="font-size:clamp(1.7rem,3vw,2.4rem);">
+                  Welcome to Your <span class="text-gradient">Calm, Empowering</span> Fitness Journey
+                </h1>
+                <p style="color:var(--text-secondary);margin:0 0 18px;">
+                  Sign in or create a free local FitLife profile so your favorite exercises, Indian meal plans, weekly workout rhythm, and daily habits stay tailored to you.
+                </p>
+                <ul class="login-perks">
+                  <li><span>🎥</span><span>Guided exercise videos, posture diagrams &amp; safety tips</span></li>
+                  <li><span>🍛</span><span>Balanced Indian meal planner without restrictive dieting</span></li>
+                  <li><span>📊</span><span>Progress charts, badges &amp; daily checklist saved locally</span></li>
+                  <li><span>🔒</span><span>100% private — your profile stays in your browser storage</span></li>
+                </ul>
+              </div>
+              <div class="login-showcase-img">
+                <img src="assets/images/home-workout.jpg" alt="Sunlit home wellness studio with lavender yoga mat" />
+              </div>
+            </div>
+
+            <div class="login-card">
+              <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+                <button type="button" class="auth-tab active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+                <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Account</button>
+              </div>
+
+              <div id="authAlert" class="auth-alert" role="status" aria-live="polite"></div>
+
+              <!-- Sign In Panel -->
+              <div id="authPanelSignin" class="auth-panel active">
+                <form id="loginForm" novalidate>
+                  <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <div class="password-field">
+                      <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+                      <button type="button" class="password-toggle" data-toggle-pass="loginPassword">Show</button>
+                    </div>
+                  </div>
+                  <div class="flex-row" style="justify-content:space-between;margin-bottom:16px;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;color:var(--text-secondary);cursor:pointer;">
+                      <input type="checkbox" id="loginRememberMe" checked style="accent-color:var(--accent-purple);" />
+                      <span>Keep me signed in</span>
+                    </label>
+                    <button type="button" id="showForgotPassBtn" style="border:none;background:none;color:var(--accent-purple);font-size:0.84rem;font-weight:600;cursor:pointer;padding:0;">
+                      Forgot password?
+                    </button>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to FitLife</button>
+                </form>
+
+                <div class="auth-divider">or quick access</div>
+
+                <div class="flex-row" style="flex-direction:column;align-items:stretch;gap:10px;">
+                  <button type="button" id="demoLoginBtn" class="btn btn-secondary" style="width:100%;">
+                    ✨ Try Demo Account (ananya@fitlife.local)
+                  </button>
+                  <button type="button" id="continueGuestBtn" class="btn btn-soft-pink" style="width:100%;">
+                    🌷 Continue as Guest
+                  </button>
+                </div>
+              </div>
+
+              <!-- Create Account Panel -->
+              <div id="authPanelSignup" class="auth-panel">
+                <form id="signupForm" novalidate>
+                  <div class="form-group">
+                    <label for="signupName" class="form-label">Your Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="e.g., Priya Nair" autocomplete="name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="signupEmail" class="form-label">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="priya@example.com" autocomplete="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="signupPassword" class="form-label">Create Password (min. 6 characters)</label>
+                    <div class="password-field">
+                      <input type="password" id="signupPassword" class="form-control" placeholder="At least 6 characters" autocomplete="new-password" required />
+                      <button type="button" class="password-toggle" data-toggle-pass="signupPassword">Show</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="signupConfirmPassword" class="form-label">Confirm Password</label>
+                    <div class="password-field">
+                      <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required />
+                      <button type="button" class="password-toggle" data-toggle-pass="signupConfirmPassword">Show</button>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Create FitLife Account</button>
+                </form>
+              </div>
+
+              <!-- Forgot Password Panel -->
+              <div id="authPanelForgot" class="auth-panel">
+                <h2 style="margin:0 0 6px;font-size:1.15rem;font-family:var(--font-display);">Reset Local Password</h2>
+                <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-secondary);">
+                  Enter the email address for your local FitLife profile and choose a new password.
+                </p>
+                <form id="forgotForm" novalidate>
+                  <div class="form-group">
+                    <label for="forgotEmail" class="form-label">Account Email</label>
+                    <input type="email" id="forgotEmail" class="form-control" placeholder="you@example.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="forgotNewPassword" class="form-label">New Password (min. 6 characters)</label>
+                    <div class="password-field">
+                      <input type="password" id="forgotNewPassword" class="form-control" placeholder="New password" required />
+                      <button type="button" class="password-toggle" data-toggle-pass="forgotNewPassword">Show</button>
+                    </div>
+                  </div>
+                  <div class="flex-row" style="justify-content:space-between;margin-top:12px;">
+                    <button type="button" id="backToSigninBtn" class="btn btn-secondary btn-sm">← Back to Sign In</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. HOMEPAGE SECTION -->
+      <section id="section-home" class="app-section active" aria-labelledby="homeHeroTitle">
+        <div class="hero-banner">
+          <div>
+            <span class="hero-badge" id="homeWelcomeBadge">🌸 Welcome to FitLife – Fitness &amp; Wellness</span>
+            <h1 id="homeHeroTitle" class="hero-title">
+              Move Gently, Nourish Joyfully, <span class="text-gradient">Grow Stronger Every Day</span>
+            </h1>
+            <p class="hero-description">
+              Discover safe, guided exercises with demonstration videos, customize a flexible weekly routine, plan balanced Indian meals, and celebrate daily wellness habits at your own pace.
+            </p>
+
+            <div class="hero-quote-box">
+              <p class="hero-quote-text" id="heroQuoteText"></p>
+              <button type="button" class="btn btn-soft-pink btn-sm" id="newQuoteBtn" title="Show another inspirational quote">New Quote</button>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-nav-trigger="workouts">Explore Workouts</button>
+              <button type="button" class="btn btn-secondary" data-nav-trigger="habits">Today’s Checklist</button>
+              <button type="button" class="btn btn-soft-pink" data-nav-trigger="food">Indian Meal Planner</button>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-photo-frame">
+              <img src="assets/images/home-workout.jpg" alt="Woman practicing gentle glute bridges on a lavender yoga mat in a sunlit home wellness space" />
+            </div>
+            <div class="hero-floating-stat">
+              <div>
+                <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">TODAY'S WELLNESS PULSE</div>
+                <strong id="heroStatSummary" style="font-size:0.93rem;">0% today’s habits • 0 workouts logged</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-nav-trigger="progress">Dashboard →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="home-block">
+          <h2 class="sub-heading">✨ Quick Navigation</h2>
+          <div class="quick-nav-grid">
+            <button type="button" class="quick-nav-card" data-nav-trigger="workouts">
+              <span class="quick-nav-icon" aria-hidden="true">🎥</span>
+              <span class="quick-nav-title">Workout Library</span>
+              <span class="quick-nav-desc">17 guided exercises &amp; videos</span>
+            </button>
+            <button type="button" class="quick-nav-card" data-nav-trigger="planner">
+              <span class="quick-nav-icon" aria-hidden="true">📅</span>
+              <span class="quick-nav-title">Weekly Planner</span>
+              <span class="quick-nav-desc">Flexible Mon–Sun schedule</span>
+            </button>
+            <button type="button" class="quick-nav-card" data-nav-trigger="food">
+              <span class="quick-nav-icon" aria-hidden="true">🍛</span>
+              <span class="quick-nav-title">Indian Food Planner</span>
+              <span class="quick-nav-desc">Balanced homestyle meals</span>
+            </button>
+            <button type="button" class="quick-nav-card" data-nav-trigger="habits">
+              <span class="quick-nav-icon" aria-hidden="true">✅</span>
+              <span class="quick-nav-title">Habits &amp; Checklist</span>
+              <span class="quick-nav-desc">Water, sleep, meals &amp; calm</span>
+            </button>
+            <button type="button" class="quick-nav-card" data-nav-trigger="progress">
+              <span class="quick-nav-icon" aria-hidden="true">📈</span>
+              <span class="quick-nav-title">Progress Dashboard</span>
+              <span class="quick-nav-desc">Charts, badges &amp; notes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Today's Snapshot -->
+        <div class="home-block">
+          <h2 class="sub-heading">🌷 Today’s Snapshot</h2>
+          <div class="today-snapshot-grid">
+            <div class="card" id="homeTodayWorkoutCard"></div>
+            <div class="card" id="homeTodayChecklistCard"></div>
+          </div>
+        </div>
+
+        <!-- Popular Exercise Categories -->
+        <div class="home-block">
+          <div class="section-header" style="margin-bottom:14px;">
+            <div>
+              <h2 class="sub-heading" style="margin:0;">💜 Popular Exercise Categories</h2>
+              <p class="section-subtitle">Choose a body area or full-body flow to view step-by-step form &amp; videos.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-nav-trigger="workouts">View All Exercises</button>
+          </div>
+          <div class="categories-grid" id="homeCategoriesGrid"></div>
+        </div>
+
+        <!-- Featured Workouts -->
+        <div class="home-block">
+          <div class="section-header" style="margin-bottom:14px;">
+            <div>
+              <h2 class="sub-heading" style="margin:0;">🌟 Featured Workouts</h2>
+              <p class="section-subtitle">Beginner-friendly movements with clear posture cues and real video demos.</p>
+            </div>
+          </div>
+          <div class="exercise-grid" id="homeFeaturedGrid"></div>
+        </div>
+
+        <!-- Healthy Lifestyle Tips -->
+        <div class="home-block">
+          <h2 class="sub-heading">🌿 Healthy Lifestyle Tips</h2>
+          <div class="tips-grid" id="homeTipsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 2. WORKOUT LIBRARY SECTION -->
+      <section id="section-workouts" class="app-section" aria-labelledby="workoutsTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">🎥 Guided Exercise Library</span>
+            <h1 id="workoutsTitle" class="section-title">Workout Library</h1>
+            <p class="section-subtitle">
+              Every exercise includes a posture illustration, real demonstration video, step-by-step instructions, repetitions, safety tips, and an interactive timer.
+            </p>
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="exerciseSearchInput"
+                class="search-input"
+                placeholder="Search exercises (e.g., squats, plank, glute bridges, arms)..."
+                aria-label="Search exercises"
+              />
+            </div>
+            <span id="libraryResultCount" style="font-size:0.88rem;color:var(--text-muted);font-weight:600;"></span>
+          </div>
+
+          <div class="flex-row" style="justify-content:space-between;">
+            <div class="filter-pills" id="categoryFilterPills" role="group" aria-label="Filter by category"></div>
+            <div class="filter-pills" id="difficultyFilterPills" role="group" aria-label="Filter by difficulty"></div>
+          </div>
+        </div>
+
+        <div class="exercise-grid" id="exerciseLibraryGrid"></div>
+      </section>
+
+      <!-- 3. WEEKLY WORKOUT PLANNER SECTION -->
+      <section id="section-planner" class="app-section" aria-labelledby="plannerTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">📅 Flexible Schedule</span>
+            <h1 id="plannerTitle" class="section-title">Weekly Workout Planner</h1>
+            <p class="section-subtitle">
+              A sustainable, balanced weekly rhythm—customize any day’s focus, duration, or exercises, and mark days completed when ready.
+            </p>
+          </div>
+          <div class="flex-row">
+            <span class="tag tag-category" id="plannerSummaryBadge">0 / 7 days completed</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetPlannerDefaultsBtn">Restore Default Week</button>
+          </div>
+        </div>
+
+        <div class="planner-grid" id="weeklyPlannerGrid"></div>
+      </section>
+
+      <!-- 4. HEALTHY INDIAN FOOD PLANNER SECTION -->
+      <section id="section-food" class="app-section" aria-labelledby="foodTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">🍛 Wholesome Nourishment</span>
+            <h1 id="foodTitle" class="section-title">Balanced Indian Food Planner</h1>
+            <p class="section-subtitle">
+              Enjoy comforting, nutrient-rich Indian meals across Breakfast, Lunch, Snacks, and Dinner—with zero restrictive calorie counting or meal skipping.
+            </p>
+          </div>
+        </div>
+
+        <div class="food-banner">
+          <div>
+            <h2 style="margin:0 0 8px;font-family:var(--font-display);">Nourishment Over Restriction</h2>
+            <p style="margin:0 0 12px;color:var(--text-secondary);">
+              Balanced Indian meals naturally pair energy-giving grains (idli, dosa, rice, chapati), comforting proteins (dal, sambar, paneer, curd, eggs, chana, chicken), and colorful seasonal vegetables. Build your personalized daily plate below!
+            </p>
+            <div class="flex-row">
+              <span class="tag tag-beginner">✓ Regular Balanced Meals</span>
+              <span class="tag tag-category">✓ No Meal Skipping</span>
+              <span class="tag tag-category">✓ Saved Automatically</span>
+            </div>
+          </div>
+          <div class="food-banner-img">
+            <img src="assets/images/indian-healthy-food.jpg" alt="Balanced Indian meal thali featuring idli, sambar, dal, vegetables, curd, chapati, and fresh fruit" />
+          </div>
+        </div>
+
+        <div class="food-layout">
+          <div>
+            <h2 class="sub-heading">🥗 Balanced Indian Meal Ideas (Click + Add)</h2>
+            <div class="meal-slots-grid" id="indianMealsPresets"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="sub-heading">📝 My Saved Meal Plan</h2>
+            <form id="customMealForm" style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle);">
+              <div class="form-group">
+                <label for="mealSlotSelect" class="form-label">Meal Time</label>
+                <select id="mealSlotSelect" class="form-control">
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Lunch">Lunch</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Dinner">Dinner</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mealNameInput" class="form-label">Dish / Meal Name</label>
+                <input type="text" id="mealNameInput" class="form-control" placeholder="e.g., Vegetable Poha &amp; Curd" required />
+              </div>
+              <div class="form-group">
+                <label for="mealNoteInput" class="form-label">Wholesome Notes (optional)</label>
+                <input type="text" id="mealNoteInput" class="form-control" placeholder="e.g., With peanuts, peas &amp; lemon" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Save Custom Meal</button>
+            </form>
+
+            <div id="savedMealPlanList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DAILY HABIT TRACKER & CHECKLIST SECTION -->
+      <section id="section-habits" class="app-section" aria-labelledby="habitsTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">✅ Daily Wellness Rhythm</span>
+            <h1 id="habitsTitle" class="section-title">Daily Habit Tracker &amp; Checklist</h1>
+            <p class="section-subtitle">
+              Check off your five core wellness habits, track hydration cups, and complete your daily checklist. All progress saves automatically!
+            </p>
+          </div>
+        </div>
+
+        <div class="habits-layout">
+          <div>
+            <div class="card" style="margin-bottom:20px;">
+              <h2 class="sub-heading">🌟 Core Daily Habits</h2>
+              <div id="habitChecklistContainer"></div>
+
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+                <div class="day-header">
+                  <strong>💧 Hydration Tracker</strong>
+                  <span class="tag tag-category" id="waterCountLabel">0 / 8 glasses</span>
+                </div>
+                <div class="water-cups" id="waterCupsGrid"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="sub-heading">📋 Daily Day Checklist</h2>
+              <form id="customChecklistForm" class="flex-row" style="margin-bottom:14px;">
+                <input type="text" id="customChecklistInput" class="form-control" style="flex:1;" placeholder="Add a gentle task for today (e.g., 10-min evening walk)..." aria-label="New daily checklist item" required />
+                <button type="submit" class="btn btn-primary btn-sm">+ Add Task</button>
+              </form>
+              <div id="dailyDayChecklist"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="sub-heading">🌸 Today’s Completion Summary</h2>
+            <div class="ring-wrap">
+              <svg width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ec6fa4"/>
+                    <stop offset="100%" stop-color="#8e5ce6"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="72" cy="72" r="56" fill="none" stroke="var(--bg-soft)" stroke-width="14"/>
+                <circle id="habitRingCircle" class="progress-ring" cx="72" cy="72" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="14" stroke-linecap="round" style="transform-origin:72px 72px;transition:stroke-dashoffset 320ms ease;"/>
+              </svg>
+              <div id="habitRingPercent" style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-top:-92px;margin-bottom:58px;color:var(--accent-purple);">0%</div>
+              <p id="habitStatsSummary" style="margin:0;color:var(--text-secondary);font-size:0.92rem;"></p>
+            </div>
+            <div class="info-box" style="margin-top:16px;">
+              <strong>💡 Gentle Reminder</strong>
+              <p style="margin:6px 0 0;font-size:0.87rem;color:var(--text-secondary);">
+                Completing even 2 or 3 habits on a busy day is wonderful progress. Wellness is built with kindness, never perfection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FITNESS PROGRESS DASHBOARD SECTION -->
+      <section id="section-progress" class="app-section" aria-labelledby="progressTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">📊 Holistic Tracking</span>
+            <h1 id="progressTitle" class="section-title">Fitness Progress Dashboard</h1>
+            <p class="section-subtitle">
+              Track your activity, consistency charts, personal badges, and reflections—without needing weight or body measurements.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="progressKpiGrid"></div>
+
+        <div class="dashboard-two-col">
+          <div class="card">
+            <h2 class="sub-heading">📈 7-Day Workout Activity</h2>
+            <div class="chart-box" id="workoutChartContainer"></div>
+          </div>
+          <div class="card">
+            <h2 class="sub-heading">💜 7-Day Habit Consistency</h2>
+            <div class="chart-box" id="habitChartContainer"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <h2 class="sub-heading">🏆 Personal Achievement Badges</h2>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="dashboard-two-col">
+          <div class="card">
+            <h2 class="sub-heading">🗒️ Workout History &amp; Quick Log</h2>
+            <form id="logCustomWorkoutForm" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border-subtle);">
+              <div class="form-group">
+                <label for="customWorkoutTitle" class="form-label">Workout / Activity Name</label>
+                <input type="text" id="customWorkoutTitle" class="form-control" placeholder="e.g., Evening Brisk Walk or Arms Circuit" required />
+              </div>
+              <div class="flex-row">
+                <div class="form-group" style="flex:1;min-width:130px;">
+                  <label for="customWorkoutCategory" class="form-label">Category</label>
+                  <select id="customWorkoutCategory" class="form-control">
+                    <option value="Full Body">Full Body</option>
+                    <option value="Arms">Arms</option>
+                    <option value="Thighs">Thighs</option>
+                    <option value="Hips">Hips</option>
+                    <option value="Belly &amp; Core">Belly &amp; Core</option>
+                    <option value="Cardio / Fun">Cardio / Fun</option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex:1;min-width:120px;">
+                  <label for="customWorkoutDuration" class="form-label">Duration</label>
+                  <input type="text" id="customWorkoutDuration" class="form-control" placeholder="e.g., 20 mins" />
+                </div>
+                <div class="form-group" style="flex:1;min-width:120px;">
+                  <label for="customWorkoutFeeling" class="form-label">How You Felt (optional)</label>
+                  <input type="text" id="customWorkoutFeeling" class="form-control" placeholder="e.g., Calm &amp; strong" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Log Workout</button>
+            </form>
+            <div class="history-list" id="workoutHistoryList"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="sub-heading">📝 Optional Progress Notes</h2>
+            <form id="progressNoteForm" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border-subtle);">
+              <div class="form-group">
+                <label for="progressNoteInput" class="form-label">Reflection (strength, stamina, mood, sleep)</label>
+                <textarea id="progressNoteInput" rows="3" class="form-control" placeholder="e.g., Planks felt steadier today and I slept well after stretching!" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-sm">Save Note</button>
+            </form>
+            <div class="history-list" id="progressNotesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MOTIVATION SECTION -->
+      <section id="section-motivation" class="app-section" aria-labelledby="motivationTitle">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">🌷 Mindset &amp; Kindness</span>
+            <h1 id="motivationTitle" class="section-title">Motivation &amp; Positive Wellness</h1>
+            <p class="section-subtitle">
+              Daily encouragement, sustainable fitness wisdom, achievement celebrations, and body-positive reminders.
+            </p>
+          </div>
+        </div>
+
+        <div class="motivation-hero">
+          <span class="tag tag-category">✨ Daily Inspiration</span>
+          <blockquote class="motivation-quote-lg" id="motivationMainQuote"></blockquote>
+          <p id="motivationMainAuthor" style="color:var(--text-secondary);font-weight:600;margin:0 0 16px;"></p>
+          <button type="button" class="btn btn-primary" id="motivationNewQuoteBtn">Next Inspiration ✨</button>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;background:var(--gradient-card-accent);">
+          <h2 class="sub-heading">🎉 Your Achievement Celebration</h2>
+          <p id="motivationCelebrationText" style="margin:0;font-size:1rem;color:var(--text-primary);"></p>
+        </div>
+
+        <h2 class="sub-heading">🌿 Fitness Tips &amp; Healthy Lifestyle Reminders</h2>
+        <div class="motivation-grid" id="motivationTipsGrid" style="margin-bottom:28px;"></div>
+
+        <h2 class="sub-heading">💖 Positive Body-Image Messages</h2>
+        <div class="motivation-grid" id="bodyPositivityGrid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FitLife – Fitness &amp; Wellness</strong> • Gentle movement, balanced Indian nourishment &amp; mindful habits.
+      </div>
+      <div>
+        All preferences &amp; progress saved locally in your browser.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Exercise Detail Modal -->
+  <div class="modal-backdrop" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="exerciseModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeExerciseModalBtn" aria-label="Close exercise guide">✕</button>
+      <div id="exerciseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Weekly Day Modal -->
+  <div class="modal-backdrop" id="editDayModal" role="dialog" aria-modal="true" aria-labelledby="editDayModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-sm">
+      <button type="button" class="modal-close" id="closeEditDayModalBtn" aria-label="Close planner editor">✕</button>
+      <h2 id="editDayModalTitle" style="margin-top:0;font-family:var(--font-display);">Customize Day</h2>
+      <form id="editDayForm">
+        <div class="form-group">
+          <label for="editDayFocus" class="form-label">Workout Focus</label>
+          <input type="text" id="editDayFocus" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editDayDuration" class="form-label">Estimated Duration</label>
+          <input type="text" id="editDayDuration" class="form-control" placeholder="e.g., 25 mins" />
+        </div>
+        <div class="form-group">
+          <label for="editDayNotes" class="form-label">Personal Notes</label>
+          <textarea id="editDayNotes" rows="2" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Include Exercises from Library</span>
+          <div id="editDayExercisesPicker" class="day-exercises-list" style="max-height:170px;overflow-y:auto;padding:8px;border:1px solid var(--border-subtle);border-radius:12px;"></div>
+        </div>
+        <div class="flex-row" style="justify-content:flex-end;margin-top:16px;">
+          <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-sm">
+      <h2 id="resetModalTitle" style="margin-top:0;font-family:var(--font-display);">Reset All FitLife Progress?</h2>
+      <p style="color:var(--text-secondary);">
+        This will clear your saved favorites, workout history, custom meal plan, daily checklist progress, and notes from local storage and restore FitLife defaults.
+      </p>
+      <div class="flex-row" style="justify-content:flex-end;margin-top:20px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="cancelResetBtn">Keep My Data</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
